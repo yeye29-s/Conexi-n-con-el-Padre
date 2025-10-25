@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<link rel="icon" type="image/png" href="img/Cruz.png">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conexión con Jesús | Campaña Juvenil</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --neon-blue: #00f0ff;
+            --neon-pink: #ff006e;
+            --neon-purple: #8338ec;
+            --neon-yellow: #ffbe0b;
+            --neon-green: #06ffa5;
+            --dark-bg: #0a0e27;
+            --card-bg: #1a1f3a;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a0933 100%);
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 45vmin;
+    height: 60vmin;
+    opacity: 0.10;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" fill="%23ffffff"><path d="M176 0c-26.5 0-48 21.5-48 48v144H48c-26.5 0-48 21.5-48 48v32c0 26.5 21.5 48 48 48h80v144c0 26.5 21.5 48 48 48h32c26.5 0 48-21.5 48-48V320h80c26.5 0 48-21.5 48-48v-32c0-26.5-21.5-48-48-48h-80V48c0-26.5-21.5-48-48-48h-32z"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    pointer-events: none;
+    z-index: 1;
+    animation: crossGlow 8s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.1));
+}
+
+@keyframes crossGlow {
+    0%, 100% { opacity: 0.08; filter: drop-shadow(0 0 15px rgba(255,255,255,0.15)); }
+    50% { opacity: 0.18; filter: drop-shadow(0 0 30px rgba(255,255,255,0.3)); }
+}
+
+        
+        /* Animated background stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        /* Header */
+        header {
+            position: relative;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(131, 56, 236, 0.3) 0%, transparent 100%);
+            border-bottom: 3px solid var(--neon-purple);
+            z-index: 10;
+        }
+        
+        .logo {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue), var(--neon-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite;
+            text-shadow: 0 0 20px rgba(255, 0, 110, 0.5);
+            margin-bottom: 0.5rem;
+        }
+        
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.5); }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--neon-green);
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        
+        /* Main content */
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(131, 56, 236, 0.2));
+            border-radius: 20px;
+            border: 2px solid var(--neon-pink);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 190, 11, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px var(--neon-blue);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--neon-pink), var(--neon-purple));
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 0, 110, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 0, 110, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--neon-blue);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+        
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 190, 11, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card:hover {
+            border-color: var(--neon-yellow);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 190, 11, 0.3);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card h3 {
+            color: var(--neon-yellow);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            margin: 4rem 0;
+        }
+        
+        .section-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--neon-pink);
+            text-shadow: 0 0 15px rgba(255, 0, 110, 0.5);
+        }
+        
+        .testimonial {
+            background: linear-gradient(135deg, rgba(131, 56, 236, 0.3), rgba(0, 240, 255, 0.2));
+            border-left: 4px solid var(--neon-blue);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .testimonial::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--neon-blue);
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+        
+        .testimonial-author {
+            color: var(--neon-green);
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        /* Quiz Section */
+        .quiz-container {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(6, 255, 165, 0.2));
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 2px solid var(--neon-green);
+        }
+        
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--neon-yellow);
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .quiz-option {
+            background: var(--card-bg);
+            padding: 1.2rem;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 240, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .quiz-result {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border: 2px solid var(--neon-purple);
+            display: none;
+        }
+        
+        .quiz-result.show {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Social Media */
+        .social-section {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(131, 56, 236, 0.3), rgba(255, 0, 110, 0.3));
+            border-radius: 20px;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dove-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            opacity: 0.15;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="%23ffffff"><path d="M160.8 96.5c14 17 31 30.9 49.5 42.2c25.9 15.8 53.7 25.9 77.7 31.6V138.8C265.8 108.5 250 71.5 248.6 28c-.4-11.3-7.5-21.5-18.4-24.4c-7.6-2-15.8-.2-21 5.8c-13.3 15.4-32.7 44.6-48.4 87.2zM320 144v30.6l0 0v1.3l0 0 0 13.1 0 1.3 0 0c0 17.8-14.4 32.2-32.2 32.2H245.1c-2.1 0-4.2-.3-6.2-.7l-23.9-5c-16.9-3.5-28.4-18.9-28.4-35.9V138.8c0-14.5 7.5-27.9 19.9-35.3c18.4-11 39.4-21.5 62.5-29.4c11-3.8 22.9-7 35.5-9.4c5.6-1.1 10.6 3.7 10.6 9.4c0 40.8 15.7 78.1 41.4 106.8c2.1 2.3 5 3.6 8.1 3.6h17.2c-11.9-12.2-23.7-35.2-33.5-64.1c0 0 0 0 0-.1c-7.2-21.1-13-44.7-16.9-69.3c-2.5-15.7 11.6-29.1 27.5-26.8c29.3 4.2 55.5 15.3 78.1 30.9c18.5 12.7 34.3 28.3 46.7 45.6c3.4 4.7 9 7.2 14.8 6.9c24.7-1.5 45 18.6 45 43.4c0 18.4-11.5 34.1-27.7 40.4c-17.7 6.8-38.2-.1-48.1-16.6l-12.7-21.2c-3.3-5.6-9.5-9.1-16.1-9.1H352c-17.6 0-32 14.4-32 32zM96 192c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32H96zm0 64V224h32v32H96zM416 224v64c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32H448c-17.7 0-32 14.3-32 32zm32 0h32v32H448V224zM96 352c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V384c0-17.7-14.3-32-32-32H96zm0 64V384h32v32H96zm320-64c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32h32c17.7 0 32-14.3 32-32V384c0-17.7-14.3-32-32-32H416zm0 64V384h32v32H416zm-224 0v64c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V416c0-17.7-14.3-32-32-32H224c-17.7 0-32 14.3-32 32zm32 0h64v64H224V416z"/></svg>');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+            50% { transform: translate(-50%, -50%) translateY(-20px); }
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .social-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            background: var(--card-bg);
+            border: 3px solid var(--neon-blue);
+            color: var(--neon-blue);
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.2) rotate(5deg);
+            box-shadow: 0 5px 30px rgba(0, 240, 255, 0.6);
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+        
+        .social-icon svg {
+            filter: drop-shadow(0 0 5px currentColor);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 2px solid var(--neon-purple);
+            margin-top: 4rem;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* Pixel art divider */
+        .divider {
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--neon-pink) 0%, var(--neon-pink) 25%,
+                var(--neon-blue) 25%, var(--neon-blue) 50%,
+                var(--neon-yellow) 50%, var(--neon-yellow) 75%,
+                var(--neon-green) 75%, var(--neon-green) 100%
+            );
+            margin: 3rem 0;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Score display */
+        .score {
+            font-size: 2rem;
+            color: var(--neon-yellow);
+            font-weight: 900;
+            text-shadow: 0 0 10px var(--neon-yellow);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated stars background -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- Header -->
+    <header>
+        <h1 class="logo">CONEXIÓN CON JESÚS</h1>
+        <p class="subtitle">🎮 NIVEL UP TU FE 🎮</p>
+    </header>
+    
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>¡Conecta con el Poder Más Grande!</h1>
+                <p>🕊️ Descubre una aventura épica de fe, amistad y transformación. Jesús no es solo historia, ¡es tu conexión directa con lo sobrenatural! 🔥</p>
+                <a href="#unete" class="btn btn-primary">¡Empezar Ahora!</a>
+                <a href="#quiz" class="btn btn-secondary" style="margin-left: 1rem;">Hacer el Quiz</a>
+            </div>
+        </section>
+        
+        <!-- Features Cards -->
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Poder Real</h3>
+                <p>No es magia, es el Espíritu Santo. Experimenta una fuerza que transforma vidas y rompe cadenas. Tu mejor versión está a un paso de fe.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h3>Comunidad Epic</h3>
+                <p>Conecta con jóvenes que comparten tus valores. Amistades reales, apoyo genuino y momentos inolvidables. Nadie camina solo aquí.</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Propósito Claro</h3>
+                <p>Descubre para qué fuiste creado. Tu vida tiene un propósito épico y un destino increíble. Es tiempo de descubrir tu misión.</p>
+            </div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <!-- Don de Aventura Section -->
+        <section class="testimonials">
+            <h2 class="section-title">Descubre Tu Don</h2>
+            <div class="hero" style="margin-bottom: 0;">
+                <div class="hero-content">
+                    <h2>🎁 ¿Cuál es Tu Don de Aventura?</h2>
+                    <p>Dios te diseñó con talentos únicos. Descubre el don especial que te distingue y cómo puedes usarlo para impactar el mundo.</p>
+                    <button class="btn btn-primary" onclick="startDonQuiz()" style="font-size: 1.2rem; padding: 1rem 2.5rem;">¡Descubrir Mi Don!</button>
+                </div>
+            </div>
+            
+            <div id="don-quiz" class="quiz-container" style="display: none; margin-top: 2rem;">
+                <h3 style="color: var(--neon-yellow); margin-bottom: 2rem; font-size: 1.5rem;">¿Cómo describes tu forma de relacionarte con los demás?</h3>
+                
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="showDonResult('servicio')">
+                        👂 Suelo escuchar y apoyar a mis amigos
+                    </div>
+                    <div class="quiz-option" onclick="showDonResult('liderazgo')">
+                        📋 Me gusta organizar actividades y eventos
+                    </div>
+                    <div class="quiz-option" onclick="showDonResult('ensenanza')">
+                        💡 Disfruto explicando cosas y enseñando
+                    </div>
+                    <div class="quiz-option" onclick="showDonResult('ayuda')">
+                        🎭 Prefiero ayudar detrás de escena
+                    </div>
+                </div>
+            </div>
+            
+            <div id="don-result" class="quiz-result">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div class="score" id="don-icon" style="font-size: 4rem; margin-bottom: 1rem;">🎁</div>
+                    <h3 style="color: var(--neon-yellow); font-size: 2rem; margin-bottom: 1rem;" id="don-title">Tu Don</h3>
+                </div>
+                <div id="don-description"></div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="resetDonQuiz()">Hacer Test Nuevamente</button>
+                    <a href="#unete" class="btn btn-secondary" style="margin-left: 1rem;">¡Activar Mi Don!</a>
+                </div>
+            </div>
+        </section>
+        
+        <div class="divider"></div>
+        
+        <!-- La Misión Section -->
+        <section class="hero" style="margin-bottom: 3rem;">
+            <div class="hero-content">
+                <h2 class="section-title" style="margin-bottom: 2rem;">La Misión</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    En un mundo <strong style="color: var(--neon-blue);">hiperconectado</strong> pero cada vez más <strong style="color: var(--neon-pink);">desconectado</strong>, la Conexión con Jesús ofrece un camino auténtico hacia el propósito y la paz interior.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    No se trata de seguir reglas, sino de <strong style="color: var(--neon-yellow);">embarcarte en la aventura más emocionante</strong>: descubrir tu diseño único y el plan que Dios tiene para tu vida.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    Nuestra comunidad está formada por <strong style="color: var(--neon-green);">jóvenes como tú</strong>, que buscan respuestas a las preguntas profundas de la vida y quieren hacer una diferencia real en el mundo.
+                </p>
+            </div>
+        </section>
+        
+        <div class="divider"></div>
+        
+        <!-- Testimonios Section -->
+        <section style="margin: 4rem 0;">
+            <h2 class="section-title">Historias Reales</h2>
+            
+            <div class="testimonial">
+                <p>Antes mi vida no tenía sentido. Conocer a Jesús fue como encender la luz en un cuarto oscuro. Ahora tengo paz, propósito y una familia que me apoya en todo momento.</p>
+                <p class="testimonial-author">— María, 19 años</p>
+            </div>
+            
+            <div class="testimonial">
+                <p>Pensé que la fe era aburrida hasta que vine a un encuentro. La energía, la música, las personas reales compartiendo sus luchas... cambió mi perspectiva por completo. Esto es real y transformador.</p>
+                <p class="testimonial-author">— Carlos, 17 años</p>
+            </div>
+            
+            <div class="testimonial">
+                <p>Luchaba con ansiedad y depresión. En este camino encontré herramientas reales para sanar. Jesús no solo cuida mi alma, cuida todo mi ser. Estoy más fuerte que nunca y con esperanza renovada.</p>
+                <p class="testimonial-author">— Andrea, 21 años</p>
+            </div>
+            
+            <div class="testimonial">
+                <p>Buscaba un grupo donde pudiera ser yo mismo sin máscaras. Aquí encontré amigos genuinos que me aceptan como soy y me desafían a crecer. Esta comunidad es mi segunda familia.</p>
+                <p class="testimonial-author">— David, 20 años</p>
+            </div>
+        </section>
+        
+        <div class="divider"></div>
+        
+        <!-- Interactive Quiz -->
+        <section id="quiz" class="quiz-container">
+            <h2 class="section-title">¿Qué Tipo de Conexión Necesitas?</h2>
+            <p class="quiz-question">Elige la situación que más resuena contigo ahora:</p>
+            
+            <div class="quiz-options">
+                <div class="quiz-option" onclick="showResult('paz')">
+                    🧘 Necesito paz interior y claridad mental
+                </div>
+                <div class="quiz-option" onclick="showResult('proposito')">
+                    🎯 Busco mi propósito y dirección en la vida
+                </div>
+                <div class="quiz-option" onclick="showResult('comunidad')">
+                    👥 Quiero conexiones reales y amistades genuinas
+                </div>
+                <div class="quiz-option" onclick="showResult('poder')">
+                    ⚡ Necesito fuerza para superar mis desafíos
+                </div>
+            </div>
+            
+            <div id="quiz-result" class="quiz-result">
+                <h3 style="color: var(--neon-yellow); margin-bottom: 1rem;">Tu Resultado:</h3>
+                <p id="result-text"></p>
+                <a href="#unete" class="btn btn-primary" style="margin-top: 2rem;">¡Dar el Siguiente Paso!</a>
+            </div>
+        </section>
+        
+        <div class="divider"></div>
+        
+        <!-- Call to Action -->
+        <section id="unete" class="hero">
+            <div class="hero-content">
+                <h2>🚀 ¿Listo para el Siguiente Nivel?</h2>
+                <p>No esperes más. Esta conexión cambiará tu vida para siempre. Únete a miles de jóvenes que ya están viviendo la aventura.</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSctNWaW_4FlJRKP82lXK6pdsPDY7_V0hmZY_po4RdCTjUPpaQ/viewform?usp=dialog" class="btn btn-primary" style="font-size: 1.3rem; padding: 1.2rem 3rem;">¡Quiero Conectar!</a>
+                <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Sin compromisos. Solo ven y experimenta.</p>
+            </div>
+        </section>
+        
+        <!-- Social Media Section -->
+        <section class="social-section">
+            <div class="dove-background"></div>
+            <div style="position: relative; z-index: 2;">
+                <h2 class="section-title">Síguenos en Redes</h2>
+                <p>Únete a la comunidad online. Contenido diario, eventos, lives y mucho más.</p>
+                
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/HechosIpiales?locale=es_LA" class="social-icon" aria-label="Facebook" title="Facebook">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/hechos_ipiales_church" class="social-icon" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>✨ Hechos Youth Ipiales © 2025 | Todos los derechos reservados ✨</p>
+        <p style="margin-top: 0.5rem; opacity: 0.7;">Hecho con Amor para la nueva generación</p>
+    </footer>
+    
+    <script>
+        // Create animated stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+        
+        // Quiz functionality
+        function showResult(type) {
+            const resultDiv = document.getElementById('quiz-result');
+            const resultText = document.getElementById('result-text');
+            
+            const results = {
+                paz: '🕊️ <strong>Necesitas Paz Interior:</strong> La conexión con Jesús trae una paz que sobrepasa todo entendimiento. A través de la oración, la meditación en su palabra y la comunidad, encontrarás el descanso que tu alma busca. Te invitamos a nuestros encuentros de adoración y momentos de reflexión.',
+                proposito: '🎯 <strong>Buscas Propósito:</strong> Dios tiene un plan específico para tu vida. No estás aquí por casualidad. A través de mentoría, talleres vocacionales y momentos de discernimiento, te ayudaremos a descubrir tu llamado único. Tu vida tiene significado eterno.',
+                comunidad: '👥 <strong>Necesitas Comunidad:</strong> Fuimos creados para la conexión. En nuestra comunidad encontrarás amigos reales que te aceptan como eres, te desafían a crecer y caminan contigo en las buenas y las malas. Ven a nuestros encuentros semanales y eventos especiales.',
+                poder: '⚡ <strong>Necesitas Poder Divino:</strong> El Espíritu Santo es tu ayudador y fortalecedor. No tienes que enfrentar tus desafíos solo. A través de la oración, el ayuno y la fe activa, experimentarás un poder sobrenatural que te capacita para vencer. Dios es tu fuerza.'
+            };
+            
+            resultText.innerHTML = results[type];
+            resultDiv.classList.add('show');
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // Don de Aventura Quiz
+        function startDonQuiz() {
+            document.getElementById('don-quiz').style.display = 'block';
+            document.getElementById('don-quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function showDonResult(don) {
+            const resultDiv = document.getElementById('don-result');
+            const iconDiv = document.getElementById('don-icon');
+            const titleDiv = document.getElementById('don-title');
+            const descDiv = document.getElementById('don-description');
+            
+            const dones = {
+                servicio: {
+                    icon: '👂',
+                    title: 'Don de Servicio',
+                    description: `
+                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-pink);">¡Eres un Corazón que Escucha!</strong> Tu capacidad de estar presente y apoyar a tus amigos es un regalo invaluable. Como Jesús se tomaba tiempo para escuchar a cada persona, tú creas espacios seguros donde otros pueden ser auténticos.
+                        </p>
+                        <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-yellow);">Tu Misión:</strong> Ser oído atento, hombro en momentos difíciles, consejero confiable, y fuente de ánimo constante para tu comunidad.
+                        </p>
+                        <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-blue);">Tu Superpoder:</strong> Tu presencia sana. Sin dar consejos forzados, tu empatía genuina transforma vidas. La gente se siente valorada contigo.
+                        </p>
+                        <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.9;">
+                            💡 <em>"Lleven las cargas los unos de los otros, y cumplan así la ley de Cristo" - Gálatas 6:2</em>
+                        </p>
+                    `
+                },
+                liderazgo: {
+                    icon: '📋',
+                    title: 'Don de Liderazgo',
+                    description: `
+                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-pink);">¡Eres un Organizador Nato!</strong> Tu talento para coordinar actividades y eventos mueve a las personas a la acción. Como Nehemías organizó la reconstrucción de murallas, tú creas experiencias que unen comunidades.
+                        </p>
+                        <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-yellow);">Tu Misión:</strong> Planificar encuentros significativos, coordinar equipos, crear estructura donde hay caos, y hacer que las cosas sucedan.
+                        </p>
+                        <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-blue);">Tu Superpoder:</strong> Ves oportunidades donde otros ven obstáculos. Tu capacidad organizativa convierte ideas en realidades tangibles que impactan.
+                        </p>
+                        <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.9;">
+                            💡 <em>"Todo debe hacerse de manera apropiada y con orden" - 1 Corintios 14:40</em>
+                        </p>
+                    `
+                },
+                ensenanza: {
+                    icon: '💡',
+                    title: 'Don de Enseñanza',
+                    description: `
+                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-pink);">¡Eres un Iluminador de Mentes!</strong> Tu pasión por explicar y enseñar abre puertas de entendimiento para otros. Como Jesús usaba parábolas para enseñar verdades profundas, tú haces lo complejo accesible.
+                        </p>
+                        <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-yellow);">Tu Misión:</strong> Compartir conocimiento de forma clara, guiar procesos de aprendizaje, despejar dudas, y equipar a otros para crecer.
+                        </p>
+                        <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-blue);">Tu Superpoder:</strong> Tu claridad despierta "¡ajá!" en otros. Conviertes confusión en comprensión y potencial dormido en acción concreta.
+                        </p>
+                        <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.9;">
+                            💡 <em>"El que enseña, dedíquese a la enseñanza" - Romanos 12:7</em>
+                        </p>
+                    `
+                },
+                ayuda: {
+                    icon: '🎭',
+                    title: 'Don de Ayuda',
+                    description: `
+                        <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-pink);">¡Eres un Héroe Silencioso!</strong> Tu preferencia por trabajar detrás de escena es oro puro. Como los que sostenían los brazos de Moisés en batalla, tú eres el soporte invisible que hace posible las victorias visibles.
+                        </p>
+                        <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-yellow);">Tu Misión:</strong> Asegurar que todo funcione sin buscar reflectores, resolver problemas discretamente, y ser la base sólida que otros necesitan.
+                        </p>
+                        <p style="font-size: 1rem; line-height: 1.8; margin-bottom: 1rem;">
+                            <strong style="color: var(--neon-blue);">Tu Superpoder:</strong> Tu humildad multiplica el impacto. Mientras otros brillan al frente, tu trabajo silencioso sostiene todo el edificio.
+                        </p>
+                        <p style="font-size: 0.95rem; line-height: 1.6; opacity: 0.9;">
+                            💡 <em>"El que sirve, que lo haga con la fortaleza que Dios le da" - 1 Pedro 4:11</em>
+                        </p>
+                    `
+                }
+            };
+            
+            const result = dones[don];
+            iconDiv.textContent = result.icon;
+            titleDiv.textContent = result.title;
+            descDiv.innerHTML = result.description;
+            
+            document.getElementById('don-quiz').style.display = 'none';
+            resultDiv.classList.add('show');
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        function resetDonQuiz() {
+            document.getElementById('don-result').classList.remove('show');
+            document.getElementById('don-quiz').style.display = 'block';
+            document.getElementById('don-quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
